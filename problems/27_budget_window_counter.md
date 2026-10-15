@@ -36,7 +36,7 @@ count_windows_with_total([1, 1, 1], 2)            # -> 2
 count_windows_with_total([3, 4, 7, 2, -3, 1, 4, 2], 7)  # -> 4
 count_windows_with_total([0, 0, 0], 0)            # -> 6
 
-longest_balanced_window(["in", "out", "in", "in", "out", "out", "in"])  # -> 6
+longest_balanced_window(["out", "out", "in", "in", "out", "out", "in"])  # -> 6
 longest_balanced_window(["in", "in"])                                  # -> 0
 ```
 
