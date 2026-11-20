@@ -7,11 +7,11 @@ limiters, dependency resolvers, and so on.
 
 Each problem has three parts:
 
-- `problems/NN_name.md` — the spec: real-world framing, requirements,
+- `Practical Coding/problems/NN_name.md` — the spec: real-world framing, requirements,
   signature, and examples.
-- `solutions/problem_NN_name.py` — a stub with the class/function signature
+- `Practical Coding/solutions/problem_NN_name.py` — a stub with the class/function signature
   and docstring, raising `NotImplementedError`. Fill this in.
-- `tests/test_NN_name.py` — pytest cases from the spec's examples. Red until
+- `Practical Coding/tests/test_NN_name.py` — pytest cases from the spec's examples. Red until
   you implement the solution.
 
 ## Concepts covered
@@ -70,9 +70,9 @@ wrong answers.
 
 ## Workflow
 
-1. Read the spec in `problems/`.
+1. Read the spec in `Practical Coding/problems/`.
 2. Run the matching test file — it should fail (`NotImplementedError`).
-3. Implement the stub in `solutions/`.
+3. Implement the stub in `Practical Coding/solutions/`.
 4. Re-run the test until it's green, then think about complexity and edge
    cases before moving on.
 
@@ -80,6 +80,6 @@ wrong answers.
 
 ```bash
 pip install -r requirements.txt
-pytest tests/                 # run everything
-pytest tests/test_01_autocomplete.py   # run one problem
+pytest 'Practical Coding/tests/'                 # run everything
+pytest 'Practical Coding/tests/test_01_autocomplete.py'   # run one problem
 ```
