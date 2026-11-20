@@ -1,4 +1,34 @@
-# AI Engineering System Design Interview Guide
+# AI System Design
+
+This folder is a production-AI system-design practice set for roles at
+Databricks, OpenAI, Snowflake, Cohere, and similar teams. It does not assume a
+company's internal stack or interview format. Use the preparation guide below
+to establish an answer shape, then work through the standalone modules.
+
+## Recommended order
+
+1. Read the [preparation framework](#a-practical-answer-structure) and
+   [answer rubric](#answer-rubric).
+2. Practice the modules in this order; early modules establish retrieval,
+   tools, and serving before the cross-cutting operating concerns.
+3. Review the linked primary sources before using a claim in an interview.
+
+| # | Practice module | Main sources |
+|---|---|---|
+| 01 | [Document assistant](Practice%20problems/01-document-assistant.md) | [File Search](Research/primary-sources.md#primary-sources-for-ai-system-design-practice), [Evals](Research/primary-sources.md#module-map), [OpenTelemetry](Research/primary-sources.md#module-map) |
+| 02 | [Operations agent](Practice%20problems/02-operations-agent.md) | [Function Calling](Research/primary-sources.md#primary-sources-for-ai-system-design-practice), [OpenTelemetry](Research/primary-sources.md#module-map), [NIST](Research/primary-sources.md#module-map) |
+| 03 | [Real-time inference](Practice%20problems/03-real-time-inference.md) | [Triton](Research/primary-sources.md#primary-sources-for-ai-system-design-practice), [HPA](Research/primary-sources.md#primary-sources-for-ai-system-design-practice), [Deployments](Research/primary-sources.md#module-map) |
+| 04 | [Support copilot](Practice%20problems/04-support-copilot.md) | [Evals](Research/primary-sources.md#primary-sources-for-ai-system-design-practice), [OpenTelemetry](Research/primary-sources.md#module-map), [NIST](Research/primary-sources.md#module-map) |
+| 05 | [LLM evaluation platform](Practice%20problems/05-evaluation-platform.md) | [Evals](Research/primary-sources.md#primary-sources-for-ai-system-design-practice), [Rules of ML](Research/primary-sources.md#primary-sources-for-ai-system-design-practice) |
+| 06 | [Feedback and data flywheel](Practice%20problems/06-feedback-data-flywheel.md) | [Rules of ML](Research/primary-sources.md#primary-sources-for-ai-system-design-practice), [Deployments](Research/primary-sources.md#module-map) |
+| 07 | [Generative-AI safety layer](Practice%20problems/07-safety-layer.md) | [NIST](Research/primary-sources.md#primary-sources-for-ai-system-design-practice), [Function Calling](Research/primary-sources.md#primary-sources-for-ai-system-design-practice), [OpenTelemetry](Research/primary-sources.md#module-map) |
+| 08 | [Cost-aware AI search](Practice%20problems/08-cost-aware-ai-search.md) | [Prompt Caching](Research/primary-sources.md#primary-sources-for-ai-system-design-practice), [File Search](Research/primary-sources.md#primary-sources-for-ai-system-design-practice), [Triton](Research/primary-sources.md#primary-sources-for-ai-system-design-practice) |
+| 09 | [AI observability](Practice%20problems/09-ai-observability.md) | [OpenTelemetry](Research/primary-sources.md#primary-sources-for-ai-system-design-practice), [Evals](Research/primary-sources.md#primary-sources-for-ai-system-design-practice) |
+| 10 | [Rollout and incident response](Practice%20problems/10-rollout-incident-response.md) | [Deployments](Research/primary-sources.md#primary-sources-for-ai-system-design-practice), [Evals](Research/primary-sources.md#primary-sources-for-ai-system-design-practice), [NIST](Research/primary-sources.md#primary-sources-for-ai-system-design-practice) |
+
+The [research notes](Research/primary-sources.md) provide a direct claim-to-source
+map. The [original source notes](Research/original-source-notes.md) are retained
+for attribution from the first version of this guide.
 
 System design interviews for AI engineering test more than an API call to a
 model. A strong answer makes quality measurable, gives untrusted model output
@@ -262,4 +292,5 @@ diagram without a quality or safety plan is incomplete.
 - [Kubernetes: Horizontal Pod Autoscaler v2](https://kubernetes.io/docs/reference/kubernetes-api/autoscaling/horizontal-pod-autoscaler-v2/) — metric-driven replica calculation.
 - [OpenTelemetry: GenAI semantic conventions](https://opentelemetry.io/docs/specs/semconv/registry/attributes/gen-ai/) — traces for model, retrieval, and tool activity, including potentially sensitive attributes.
 
-The accompanying [primary-source research notes](concepts/ai_engineering_system_design_research.md) capture the direct evidence behind the concrete implementation claims above.
+The accompanying [primary-source research notes](Research/primary-sources.md)
+capture the direct evidence behind the concrete implementation claims above.
