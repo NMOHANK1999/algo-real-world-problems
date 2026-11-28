@@ -317,6 +317,17 @@ experiment supports—and what it cannot establish.
 
 ## Primary learning references
 
+### Watch and work through
+
+1. **Probability foundations:** [Harvard Stat 110](https://stat110.hsites.harvard.edu/) provides lecture videos, readings, and problem-solving resources. Start with conditioning, random variables, expectation, variance, and the central limit theorem. For a shorter entry point, watch [MIT's lecture on independence and conditioning](https://www.youtube.com/watch?v=DxpSDeG7lL4).
+2. **Inference:** [MIT OpenCourseWare: confidence intervals, hypothesis testing, and power](https://www.youtube.com/watch?v=uHUOwZmfUzY) covers the inference concepts in Section 4. After watching, derive the paired standard error in Section 3.
+3. **Experimental design:** Read [NIST on randomized blocks](https://www.itl.nist.gov/div898/handbook/pri/section3/pri332.htm) and [design selection](https://www.itl.nist.gov/div898/handbook/pri/section3/pri33.htm), then work through the factorial interaction in Section 5.
+4. **Causal inference:** Read selected chapters of [*Causal Inference: What If*](https://miguelhernan.org/whatifbook) on potential outcomes, randomization, and confounding. The [Harvard CAUSALab panel](https://www.youtube.com/watch?v=_okks1Ph4IQ) is an optional advanced discussion of evidence without randomized experiments.
+5. **Paired outcomes and agent benchmarks:** Work through [Penn State's McNemar treatment](https://online.stat.psu.edu/stat504/Lesson11), then read [*Accounting for Variance in Machine Learning Benchmarks*](https://arxiv.org/abs/2103.03098). Reproduce the calculation in Section 3 and consider which sources of variation your benchmark captures.
+
+These are full courses and technical references; choose the sections needed
+for each topic rather than assuming every video must be completed before practice.
+
 - [Hernán and Robins, *Causal Inference: What If*](https://miguelhernan.org/whatifbook): potential outcomes, target trials, confounding, and causal assumptions.
 - [NIST Engineering Statistics Handbook: design selection](https://www.itl.nist.gov/div898/handbook/pri/section3/pri33.htm): experimental design choices.
 - [NIST: randomized block designs](https://www.itl.nist.gov/div898/handbook/pri/section3/pri332.htm): blocking and randomization.
