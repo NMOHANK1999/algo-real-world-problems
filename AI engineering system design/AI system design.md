@@ -1,5 +1,8 @@
 # AI System Design
 
+For math-first interview preparation on experiments, ablations, and causal
+inference, see the [Experimental design and statistics guide](Experimental%20design%20and%20statistics%20interview%20guide.md).
+
 This folder is a production-AI system-design practice set for roles at
 Databricks, OpenAI, Snowflake, Cohere, and similar teams. It does not assume a
 company's internal stack or interview format. Use the preparation guide below
