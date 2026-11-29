@@ -28,12 +28,12 @@ include exercises and solutions; calculate before reading the solutions.
 ## 1. The fundamental question: what effect are we estimating?
 
 An **estimand** is the precise quantity we want. For a randomly selected task
-from a specified population, let \(Y_i(1)\) be the success outcome under an
-agent with a runbook and \(Y_i(0)\) without it. The average treatment effect is
+from a specified population, let $`Y_i(1)`$ be the success outcome under an
+agent with a runbook and $`Y_i(0)`$ without it. The average treatment effect is
 
-\[
+$$
 \tau = E[Y_i(1)-Y_i(0)].
-\]
+$$
 
 Specify the population, treatment and comparison, outcome, and time horizon.
 For example: the change in first-attempt diagnosis success over production-like
@@ -56,26 +56,26 @@ latency, and cost as guardrails."
 
 ## 2. Probability essentials
 
-For outcome \(X\), expectation \(E[X]\) is the distribution's average;
-\(Var(X)=E[(X-E[X])^2]\). If independent samples have variance \(\sigma^2\),
-their mean has \(Var(\bar X)=\sigma^2/n\), so its standard error scales as
-\(1/\sqrt n\). Doubling precision therefore usually requires about four times
+For outcome $`X`$, expectation $`E[X]`$ is the distribution's average;
+$`Var(X)=E[(X-E[X])^2]`$. If independent samples have variance $`\sigma^2`$,
+their mean has $`Var(\bar X)=\sigma^2/n`$, so its standard error scales as
+$`1/\sqrt n`$. Doubling precision therefore usually requires about four times
 as many independent observations, not twice as many.
 
-For two random variables, \(Var(X-Y)=Var(X)+Var(Y)-2Cov(X,Y)\). This is why
+For two random variables, $`Var(X-Y)=Var(X)+Var(Y)-2Cov(X,Y)`$. This is why
 testing both agent versions on the same tasks can be more precise: hard tasks
 often hurt both versions, making their outcomes positively correlated. Pairing
 is not guaranteed to reduce variance if the covariance is negative.
 
-For a Bernoulli success \(Y\in\{0,1\}\), \(E[Y]=p\) and
-\(Var(Y)=p(1-p)\). A sample success rate estimates \(p\), but its uncertainty
+For a Bernoulli success $`Y\in\{0,1\}`$, $`E[Y]=p`$ and
+$`Var(Y)=p(1-p)`$. A sample success rate estimates $`p`$, but its uncertainty
 depends on the independent sampling unit. Ten repeated runs on the same task
 do not automatically constitute ten independent tasks.
 
 **Exercise:** independent tasks have outcome variance 0.25. What is the
 standard error of their mean at 100 and 400 tasks?
 
-**Solution:** \(\sqrt{0.25/100}=0.05\) and \(\sqrt{0.25/400}=0.025\).
+**Solution:** $`\sqrt{0.25/100}=0.05`$ and $`\sqrt{0.25/400}=0.025`$.
 
 ## 3. A paired offline ablation: worked calculation
 
@@ -91,17 +91,17 @@ first-run binary success; results are hypothetical.
 | Both fail | 40 |
 
 A succeeds on 120/200 = 60%; B succeeds on 140/200 = 70%. The paired estimated
-lift is \(\hat\tau=(40-20)/200=0.10\), or **10 percentage points**.
+lift is $`\hat\tau=(40-20)/200=0.10`$, or **10 percentage points**.
 
-Define \(D_i=Y_{iB}-Y_{iA}\), taking values \(-1,0,1\). An approximate
+Define $`D_i=Y_{iB}-Y_{iA}`$, taking values $`-1,0,1`$. An approximate
 standard error for the paired average is
 
-\[
+$$
 SE(\hat\tau)\approx\sqrt{\frac{(b+c)/n-\hat\tau^2}{n}}
 =\sqrt{\frac{0.30-0.10^2}{200}}\approx0.0381.
-\]
+$$
 
-The approximate 95% normal interval is \(0.10\pm1.96(0.0381)\), or
+The approximate 95% normal interval is $`0.10\pm1.96(0.0381)`$, or
 **2.5 to 17.5 percentage points**. This approximation assumes independent,
 representative task pairs and enough data; a small-sample or clustered design
 needs appropriate alternatives. A 95% confidence procedure has 95% coverage
@@ -110,7 +110,7 @@ this fixed interval contains a fixed true parameter.
 
 For the null of equal paired success probabilities, McNemar's test uses the
 discordant pairs. Here the uncorrected statistic is
-\((b-c)^2/(b+c)=400/60\approx6.67\), compared to a chi-square distribution
+$`(b-c)^2/(b+c)=400/60\approx6.67`$, compared to a chi-square distribution
 with one degree of freedom under a large-sample approximation. With few
 discordant pairs use an exact binomial version. This test and the difference
 in paired proportions are described in [Penn State's paired categorical data
@@ -139,14 +139,14 @@ tool calls, cost, latency, and unsafe actions as well as success.
   conclusion than merely failing to reject zero.
 
 For a simple independent two-arm trial with equal allocation, a rough normal
-approximation for required users **per arm**, using baseline \(p_0\), alternative
-\(p_1\), two-sided significance \(\alpha\), and power \(1-\beta\), is:
+approximation for required users **per arm**, using baseline $`p_0`$, alternative
+$`p_1`$, two-sided significance $`\alpha`$, and power $`1-\beta`$, is:
 
-\[
+$$
 n\approx\frac{\left[z_{1-\alpha/2}\sqrt{2\bar p(1-\bar p)}+
 z_{1-\beta}\sqrt{p_0(1-p_0)+p_1(1-p_1)}\right]^2}{(p_1-p_0)^2},
 \quad \bar p=(p_0+p_1)/2.
-\]
+$$
 
 This is an approximation for independent Bernoulli outcomes and fixed sample
 size, not a paired, clustered, sequential, or repeated-measures formula.
@@ -171,16 +171,16 @@ identical provider behavior.
 
 ### Factorial design and interaction
 
-To study runbook retrieval \(R\in\{0,1\}\) and a verifier \(V\in\{0,1\}\),
-evaluate all four combinations. Let \(\mu_{rv}\) denote expected success.
+To study runbook retrieval $`R\in\{0,1\}`$ and a verifier $`V\in\{0,1\}`$,
+evaluate all four combinations. Let $`\mu_{rv}`$ denote expected success.
 The interaction is
 
-\[
+$$
 I=(\mu_{11}-\mu_{01})-(\mu_{10}-\mu_{00}).
-\]
+$$
 
-If \(\mu_{00}=0.40\), \(\mu_{10}=0.50\), \(\mu_{01}=0.45\), and
-\(\mu_{11}=0.70\), the runbook effect is 0.10 without the verifier and 0.25
+If $`\mu_{00}=0.40`$, $`\mu_{10}=0.50`$, $`\mu_{01}=0.45`$, and
+$`\mu_{11}=0.70`$, the runbook effect is 0.10 without the verifier and 0.25
 with it; the interaction is **0.15**. A one-factor-at-a-time ablation could miss
 this dependency. Randomize execution order, replicate, and budget for the
 additional combinations; avoid inferring an interaction without uncertainty.
@@ -288,7 +288,7 @@ You observe zero violations in 100 independent, representative trials. Is the
 violation rate zero?
 
 **Answer outline:** No. Under independent Bernoulli trials a one-sided exact
-95% upper bound solves \((1-p)^{100}=0.05\), giving about **2.95%**. This
+95% upper bound solves $`(1-p)^{100}=0.05`$, giving about **2.95%**. This
 does not cover unseen threat classes or nonrepresentative trials. Targeted
 adversarial evaluation and stronger preventive controls remain necessary.
 
