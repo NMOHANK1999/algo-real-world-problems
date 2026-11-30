@@ -63,6 +63,27 @@ guardrails. Monitor feature freshness, missing features, dependency latency,
 queueing, and ranking outcomes; version feature definitions and the model, then
 roll out gradually with a rollback path.
 
+## Reusable parallelization checklist
+
+1. Draw dependencies: identify what can start together and what must wait for
+   another result.
+2. Set a shared deadline and reserve time to combine and return results.
+3. Bound each branch with timeouts, concurrency limits, and bounded queues and
+   retries.
+4. Design the join: decide which results are required, when to stop waiting,
+   and what to do with missing, failed, or stale data.
+5. Define valid fallbacks for each dependency; do not bypass required checks.
+6. Account for the extra load from fan-out and cancel work that is no longer
+   useful when possible.
+7. Load-test the complete path under realistic bursts; measure tail latency,
+   errors, timeouts, and fallback frequency.
+
+For this ranker, fetch user features and inventory concurrently. Start scoring
+when features arrive or time out, while inventory is still in flight. Missing
+user features can use the retrieval-score baseline; the inventory fallback and
+the treatment of unknown stock still need an agreed policy. All work, including
+the join and response, must fit within the shared 100 ms p99 target.
+
 ## Remaining interview questions
 
 - What is the latency budget and fallback for each dependency?
