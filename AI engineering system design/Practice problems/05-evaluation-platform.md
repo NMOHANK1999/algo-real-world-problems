@@ -5,6 +5,10 @@
 Teams ship prompts, retrieval settings, and models frequently. Build a platform
 that decides whether a proposed change is safe to release.
 
+## Candidate answer and score sheet
+
+See the [candidate's answer, system-design diagram, and feedback](05-evaluation-platform-interview-feedback.md).
+
 ## Design requirements and interviewer signals
 
 - Evaluate critical slices and cost/latency/safety, not one aggregate score.
